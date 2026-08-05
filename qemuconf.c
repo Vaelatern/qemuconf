@@ -106,7 +106,7 @@ compact(char *text, int i, int len, int minindent) {
 			break;
 		}
 
-		DROP(isalnum(text[i]), _i);
+		DROP(isalnum(text[i]) || text[i] == '_' || text[i] == '-', _i);
 		memmove(&text[w], &text[_i], i - _i);
 		w += i - _i;
 		DROP(isspace(text[i]) && text[i] != '\n', _i);
@@ -154,7 +154,7 @@ parseconfig(char *text, int len) {
 			continue;
 		}
 
-		DROP(isalnum(text[i]) || text[i] == '-', _i);
+		DROP(isalnum(text[i]) || text[i] == '_' || text[i] == '-', _i);
 
 		addopt(&text[_i], i - _i);
 
